@@ -1,9 +1,3 @@
-"""Адаптеры ответов для pygismeteo до 8.0.9 и aiopygismeteo до 7.0.10 включительно.
-
-Новые версии клиентов берут адаптер из модуля своего эндпоинта и не загружают
-модели остальных эндпоинтов. Модуль можно удалить в pygismeteo-base 7.
-"""
-
 from __future__ import annotations
 
 from pygismeteo_base.endpoints.current import response as current
