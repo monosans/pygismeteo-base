@@ -17,8 +17,7 @@ if TYPE_CHECKING:
         step24,
     )
 else:
-    # Модуль с моделями загружается при первом обращении к нему: клиенту,
-    # которому нужна только текущая погода, не нужны модели прогнозов.
+
     def __getattr__(name: str) -> object:
         if name in __all__:
             return importlib.import_module(f"{__name__}.{name}")
