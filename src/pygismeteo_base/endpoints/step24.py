@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from typing import Final
 
-from pydantic import validate_call
+from pydantic import TypeAdapter, validate_call
+from typing_extensions import TypedDict
 
 from pygismeteo_base import http, types
 from pygismeteo_base.endpoints._base import EndpointABC
+from pygismeteo_base.models import step24
 
 
 class Step24Base(EndpointABC[http.THttpClient]):
@@ -30,3 +32,10 @@ class Step24Base(EndpointABC[http.THttpClient]):
         cls, id_: types.LocalityID, /, *, days: types.Step24Days
     ) -> tuple[str, dict[str, str]]:
         return f"{cls._endpoint}/{id_}", {"days": str(days)}
+
+
+class _Response(TypedDict):
+    response: step24.Model
+
+
+response: Final = TypeAdapter(_Response)
