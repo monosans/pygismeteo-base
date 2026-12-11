@@ -1,61 +1,21 @@
 from __future__ import annotations
 
-from typing import Annotated, Final
+from pygismeteo_base.endpoints.current import response as current
+from pygismeteo_base.endpoints.search import (
+    response_by_coordinates as search_by_coordinates,
+    response_by_ip as search_by_ip,
+    response_by_query as search_by_query,
+)
+from pygismeteo_base.endpoints.step3 import response as step3
+from pygismeteo_base.endpoints.step6 import response as step6
+from pygismeteo_base.endpoints.step24 import response as step24
 
-from pydantic import Field, TypeAdapter
-from typing_extensions import TypedDict
-
-from pygismeteo_base import models
-
-
-class _CurrentResponse(TypedDict):
-    response: models.current.Model
-
-
-current: Final = TypeAdapter(_CurrentResponse)
-
-
-class _SearchByCoordinates(TypedDict):
-    response: models.search_by_coordinates.Model
-
-
-search_by_coordinates: Final = TypeAdapter(_SearchByCoordinates)
-
-
-class _SearchByIp(TypedDict):
-    response: models.search_by_ip.Model
-
-
-search_by_ip: Final = TypeAdapter(_SearchByIp)
-
-
-class _SearchByQueryItems(TypedDict):
-    items: Annotated[models.search_by_query.Model, Field(default=())]
-
-
-class _SearchByQuery(TypedDict):
-    response: _SearchByQueryItems
-
-
-search_by_query: Final = TypeAdapter(_SearchByQuery)
-
-
-class _Step3(TypedDict):
-    response: models.step3.Model
-
-
-step3: Final = TypeAdapter(_Step3)
-
-
-class _Step6(TypedDict):
-    response: models.step6.Model
-
-
-step6: Final = TypeAdapter(_Step6)
-
-
-class _Step24(TypedDict):
-    response: models.step24.Model
-
-
-step24: Final = TypeAdapter(_Step24)
+__all__ = (
+    "current",
+    "search_by_coordinates",
+    "search_by_ip",
+    "search_by_query",
+    "step3",
+    "step6",
+    "step24",
+)
